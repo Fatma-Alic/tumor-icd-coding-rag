@@ -124,82 +124,74 @@ def load_eval_dataset(eval_data_path: str, tokenizer: AutoTokenizer, dataset_usa
     print(f"Evaluationsdatensatz erstellt: {len(eval_dataset)} Einträge.")
     return eval_dataset
 
-def prepare_batch_data(batch: Dict[str, Any], tokenizer: AutoTokenizer, eval_data_name: str, rewrite_prompts: bool = True) -> Tuple[List[str], List[Any]]:
-    """
-    Bereitet Batch-Daten für die Evaluation vor.
+def prepare_batch_data(
+    batch: Dict[str, Any],
+    tokenizer: AutoTokenizer,
+    eval_data_name: str,
+    rewrite_prompts: bool = False,
+) -> Tuple[List[str], List[Any]]:
 
-    Args:
-        batch (Dict[str, Any]): Batch-Daten im Format {'qa_chat': [chat_prompts], 'qa': [Konversationen]}.
-        tokenizer (AutoTokenizer): Tokenizer für die Textformatierung.
-        eval_data_name (str): Name des Evaluationsdatensatzes, ggf. um spezifische Instruktionen hinzuzufügen.
-        rewrite_prompts (bool, optional): Flag, ob die Chat-Prompts (und die zugehörigen QA-Einträge) modifiziert werden sollen. Standard ist False.
-
-    Returns:
-        Tuple[List[str], List[Any]]: Ein Tuple, wobei das erste Element die (ggf. modifizierten) Chat-Prompts (qa_chat) und das zweite Element die zugehörigen QA-Konversationen (qa) enthält.
-    """
     qa_chats = batch["qa_chat"]
     qa = batch["qa"]
 
     if not rewrite_prompts:
         return qa_chats, qa
 
+    # ✅ RESTORE instruction logic (this was accidentally disabled)
+    if eval_data_name in ['icd_10', 'icd_10_train', '1_shot_icd_10_test']:
+        instruction = " Antworte nur kurz mit dem ICD-10-Code."
+    elif eval_data_name in ['icd_o', 'icd_o_train']:
+        instruction = " Antworte nur kurz mit dem ICD-O-Topographie-Code."
+    elif eval_data_name in ['bool_icd_10', 'icd_bool_train']:
+        instruction = " Antworte nur kurz mit Ja oder Nein."
     else:
         instruction = ""
-        """
-        elif eval_data_name in ['icd_o', 'icd_o_train']:
-            instruction = " Antworte nur kurz mit dem ICD-O-Topographie-Code."
-        elif eval_data_name in ['bool_icd_10', 'icd_bool_train']:
-            instruction = " Antworte nur kurz mit Ja oder Nein."
+
+    formatted_qa_chat = []
+
+    for i, conversation in enumerate(qa):
+
+        # Flatten conversation into list[{"question","answer"}] just like before
+        if isinstance(conversation, dict) and "questions" in conversation:
+            conv_list = conversation["questions"]
+        elif (
+            isinstance(conversation, list)
+            and len(conversation) == 1
+            and isinstance(conversation[0], dict)
+            and "questions" in conversation[0]
+        ):
+            conv_list = conversation[0]["questions"]
         else:
-        """
+            conv_list = conversation
 
+        if not conv_list:
+            prompt = tokenizer.apply_chat_template(
+                [{"role": "user", "content": "?"}],
+                tokenize=False,
+                add_generation_prompt=True,
+                enable_thinking=False,
+            )
+            # ✅ CONSISTENT system-header removal (matches your original pipeline)
+            formatted_qa_chat.append(remove_system_header(prompt))
+            continue
 
-        formatted_qa_chat = []
-        for i, conversation in enumerate(qa):
-            # conversation in eine flache Liste von {question, answer} bringen
-            if isinstance(conversation, list) and len(conversation) == 1 and isinstance(conversation[0], dict) and "questions" in conversation[0]:
-                conv_list = conversation[0]["questions"]
-            elif isinstance(conversation, dict) and "questions" in conversation:
-                conv_list = conversation["questions"]
-            else:
-                conv_list = conversation  # bereits Liste von QA-Dicts
-
-            if not conv_list:
-                # Leerer Fall absichern
-                formatted_qa_chat.append(tokenizer.apply_chat_template(
-                    [{"role":"user","content":"?"}], tokenize=False, add_generation_prompt=True
-                ))
-                continue
-
-            # 1) letzte Frage mit Instruktion erweitern
-            conv_list = [dict(x) for x in conv_list]  # defensive copy
+        # ✅ append instruction ONLY to last question
+        conv_list = [dict(x) for x in conv_list]  # defensive copy
+        if instruction:
             conv_list[-1]["question"] = conv_list[-1]["question"] + instruction
 
-            # 2) Chat-Nachrichten aufbauen: alle QAs bis auf die letzte Antwort,
-            #    danach die letzte Frage (ohne Antwort) – genau wie in apply_chat_template()
-            messages = []
-            for j, entry in enumerate(conv_list):
-                messages.append({"role": "user", "content": entry["question"]})
-                if j < len(conv_list) - 1:
-                    messages.append({"role": "assistant", "content": entry["answer"]})
+        # ✅ IMPORTANT: reuse your ORIGINAL apply_chat_template()
+        prompt = apply_chat_template(conv_list, tokenizer)
 
-            # 3) Template anwenden (mit Generation Prompt), optional ohne remove_system_header
-            prompt = tokenizer.apply_chat_template(
-                messages, tokenize=False, add_generation_prompt=True, enable_thinking=False
-            )
-            formatted_qa_chat.append(prompt)
+        # ✅ CONSISTENT system-header removal (matches load_eval_dataset)
+        prompt = remove_system_header(prompt)
 
-            # 4) QA-Objekt in derselben Struktur updaten (damit "qa" konsistent bleibt)
-            if isinstance(qa[i], list) and len(qa[i]) == 1 and isinstance(qa[i][0], dict) and "questions" in qa[i][0]:
-                qa[i][0]["questions"] = conv_list
-            elif isinstance(qa[i], dict) and "questions" in qa[i]:
-                qa[i]["questions"] = conv_list
-            else:
-                qa[i] = conv_list
+        formatted_qa_chat.append(prompt)
 
-        qa_chats = formatted_qa_chat
+        # keep qa consistent (so true_answer etc stays aligned)
+        qa[i] = conv_list
 
-    return qa_chats, qa
+    return formatted_qa_chat, qa
 
 """
 def prepare_model_inputs(prompts: List[str], tokenizer: AutoTokenizer, device: torch.device) -> Dict[str, torch.Tensor]:
@@ -276,43 +268,44 @@ def prepare_model_inputs(prompts: List[str], tokenizer: AutoTokenizer, device: t
     return {k: v.to(device) for k, v in inputs.items()}
 """
 
-def prepare_model_inputs(prompts: List[str], tokenizer: AutoTokenizer, device: torch.device, max_ctx: Optional[int] = None) -> Dict[str, torch.Tensor]:
+def prepare_model_inputs(
+    prompts: List[str],
+    tokenizer: AutoTokenizer,
+    device: torch.device,
+    max_ctx: int,
+    max_new_tokens: int,
+    safety_margin: int = 8
+) -> Dict[str, torch.Tensor]:
+
     assert tokenizer.padding_side == "left", f"padding_side ist {tokenizer.padding_side}"
-    #if tokenizer.pad_token is None:
-    #tokenizer.pad_token = tokenizer.eos_token
     tokenizer.pad_token = tokenizer.eos_token
     tokenizer.pad_token_id = tokenizer.eos_token_id
 
-    if max_ctx is None:
-        max_ctx = getattr(getattr(tokenizer, "model", None), "config", None)
-        max_ctx = getattr(max_ctx, "max_position_embeddings", None) or getattr(tokenizer, "model_max_length", 131072)
+    allowed = max_ctx - max_new_tokens - safety_margin
+    if allowed <= 0:
+        raise ValueError(f"Kontextfenster zu klein: max_ctx={max_ctx}, max_new_tokens={max_new_tokens}")
 
-    bos = getattr(tokenizer, "bos_token", None) or " "
-    clean_prompts = [(p if isinstance(p, str) else str(p)).strip() or bos for p in prompts]
+    clean_prompts = [(p if isinstance(p, str) else str(p)).strip() or (tokenizer.bos_token or " ") for p in prompts]
 
-    # Vorab-Längencheck (ohne Trunkierung)
+    # ✅ hard fail if prompt would exceed usable budget (no silent truncation)
     too_long = []
     for i, s in enumerate(clean_prompts):
         ids = tokenizer(s, add_special_tokens=False).input_ids
-        if ids and len(ids) > max_ctx:
+        if len(ids) > allowed:
             too_long.append((i, len(ids)))
 
     if too_long:
-        for i, L in too_long:
-            msg = f"⚠️ Prompt {i} ist zu lang: {L} Tokens > Kontextfenster {max_ctx}. " \
-                  f"Beispiele/Chunks reduzieren. (Keine Trunkierung durchgeführt.)"
+        for i, L in too_long[:10]:
+            msg = f"⚠️ Prompt {i} ist zu lang: {L} Tokens > erlaubt {allowed} (max_ctx={max_ctx}). Kürze Few-shot."
             logging.warning(msg); print(msg)
-        # harte Variante (empfohlen, wenn *alle* Beispiele drin bleiben müssen):
-        raise ValueError(f"{len(too_long)} Prompt(s) überschreiten das Kontextfenster {max_ctx}.")
+        raise ValueError(f"{len(too_long)} Prompt(s) überschreiten das Kontextbudget (allowed={allowed}).")
 
-    # Tokenisieren ohne Trunkierung
     inputs = tokenizer(
         clean_prompts,
         return_tensors="pt",
         padding="longest",
         truncation=False
     )
-
     return {k: v.to(device) for k, v in inputs.items()}
 
 
@@ -395,7 +388,7 @@ def generate_epoch_responses(model: PeftModel, tokenizer: AutoTokenizer,
         batch = [eval_data[idx] for idx in sorted_indices[i:i+batch_size]]
         qa_chats, conversation = prepare_batch_data({"qa_chat": [b["qa_chat"] for b in batch], "qa": [b["qa"] for b in batch]}, tokenizer, eval_data_name, rewrite_prompts)
         # Kontextgrenze vom Modell ziehen
-        max_ctx = getattr(getattr(model, "config", None), "max_position_embeddings", None)
+        #max_ctx = getattr(getattr(model, "config", None), "max_position_embeddings", None)
         #print("max_position_embeddings:", max_ctx)
         #print("tokenizer.model_max_length:", tokenizer.model_max_length)
         #safety_margin = 16
@@ -403,7 +396,10 @@ def generate_epoch_responses(model: PeftModel, tokenizer: AutoTokenizer,
         #max_input_ctx = max_ctx - max_new_tokens - safety_margin
 
 
-        inputs = prepare_model_inputs(qa_chats, tokenizer, model.device, max_ctx=max_ctx)
+        max_ctx = getattr(getattr(model, "config", None), "max_position_embeddings", None) or tokenizer.model_max_length
+        max_new = int(generation_config.get("max_new_tokens", 0))
+
+        inputs = prepare_model_inputs(qa_chats, tokenizer, model.device, max_ctx=max_ctx, max_new_tokens=max_new)
 
         answers = generate_model_responses(model, inputs, tokenizer, generation_config)
 
