@@ -1,0 +1,10 @@
+﻿embedding_id;embedding
+1;GerMedBERT/medbert-512
+2;intfloat/multilingual-e5-large-instruct
+3;jinaai/jina-embeddings-v2-base-de
+4;jinaai/jina-embeddings-v3
+5;mixedbread-ai/deepset-mxbai-embed-de-large-v1
+6;nomic-ai/nomic-embed-text-v2-moe
+7;Parallia/Fairly-Multilingual-ModernBERT-Embed-BE-DE
+8;permediq/SapBERT-DE
+9;Qwen/Qwen3-Embedding-8B

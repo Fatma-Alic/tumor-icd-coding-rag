@@ -1,0 +1,163 @@
+"prompt_variant","llm","basic_few_shot_rag","variant","cases"
+"Zero-shot (candidate codes) / neutral","Llama 3.1 8B","Miss","Miss",346
+"Zero-shot (candidate codes) / neutral","Llama 3.1 8B","Partial match only","Miss",85
+"Zero-shot (candidate codes) / neutral","Llama 3.1 8B","Exact match","Miss",36
+"Zero-shot (candidate codes) / neutral","Llama 3.1 8B","Miss","Partial match only",135
+"Zero-shot (candidate codes) / neutral","Llama 3.1 8B","Partial match only","Partial match only",493
+"Zero-shot (candidate codes) / neutral","Llama 3.1 8B","Exact match","Partial match only",46
+"Zero-shot (candidate codes) / neutral","Llama 3.1 8B","Miss","Exact match",130
+"Zero-shot (candidate codes) / neutral","Llama 3.1 8B","Partial match only","Exact match",402
+"Zero-shot (candidate codes) / neutral","Llama 3.1 8B","Exact match","Exact match",351
+"Zero-shot (candidate codes) / emphasized","Llama 3.1 8B","Miss","Miss",369
+"Zero-shot (candidate codes) / emphasized","Llama 3.1 8B","Partial match only","Miss",93
+"Zero-shot (candidate codes) / emphasized","Llama 3.1 8B","Exact match","Miss",33
+"Zero-shot (candidate codes) / emphasized","Llama 3.1 8B","Miss","Partial match only",123
+"Zero-shot (candidate codes) / emphasized","Llama 3.1 8B","Partial match only","Partial match only",485
+"Zero-shot (candidate codes) / emphasized","Llama 3.1 8B","Exact match","Partial match only",43
+"Zero-shot (candidate codes) / emphasized","Llama 3.1 8B","Miss","Exact match",119
+"Zero-shot (candidate codes) / emphasized","Llama 3.1 8B","Partial match only","Exact match",402
+"Zero-shot (candidate codes) / emphasized","Llama 3.1 8B","Exact match","Exact match",357
+"Zero-shot (candidate codes) / constrained","Llama 3.1 8B","Miss","Miss",334
+"Zero-shot (candidate codes) / constrained","Llama 3.1 8B","Partial match only","Miss",88
+"Zero-shot (candidate codes) / constrained","Llama 3.1 8B","Exact match","Miss",29
+"Zero-shot (candidate codes) / constrained","Llama 3.1 8B","Miss","Partial match only",108
+"Zero-shot (candidate codes) / constrained","Llama 3.1 8B","Partial match only","Partial match only",380
+"Zero-shot (candidate codes) / constrained","Llama 3.1 8B","Exact match","Partial match only",53
+"Zero-shot (candidate codes) / constrained","Llama 3.1 8B","Miss","Exact match",169
+"Zero-shot (candidate codes) / constrained","Llama 3.1 8B","Partial match only","Exact match",512
+"Zero-shot (candidate codes) / constrained","Llama 3.1 8B","Exact match","Exact match",351
+"Few-shot (target query) / neutral","Llama 3.1 8B","Miss","Miss",510
+"Few-shot (target query) / neutral","Llama 3.1 8B","Partial match only","Miss",47
+"Few-shot (target query) / neutral","Llama 3.1 8B","Exact match","Miss",17
+"Few-shot (target query) / neutral","Llama 3.1 8B","Miss","Partial match only",48
+"Few-shot (target query) / neutral","Llama 3.1 8B","Partial match only","Partial match only",723
+"Few-shot (target query) / neutral","Llama 3.1 8B","Exact match","Partial match only",32
+"Few-shot (target query) / neutral","Llama 3.1 8B","Miss","Exact match",53
+"Few-shot (target query) / neutral","Llama 3.1 8B","Partial match only","Exact match",210
+"Few-shot (target query) / neutral","Llama 3.1 8B","Exact match","Exact match",384
+"Few-shot (target query) / emphasized","Llama 3.1 8B","Miss","Miss",513
+"Few-shot (target query) / emphasized","Llama 3.1 8B","Partial match only","Miss",45
+"Few-shot (target query) / emphasized","Llama 3.1 8B","Exact match","Miss",12
+"Few-shot (target query) / emphasized","Llama 3.1 8B","Miss","Partial match only",49
+"Few-shot (target query) / emphasized","Llama 3.1 8B","Partial match only","Partial match only",783
+"Few-shot (target query) / emphasized","Llama 3.1 8B","Exact match","Partial match only",31
+"Few-shot (target query) / emphasized","Llama 3.1 8B","Miss","Exact match",49
+"Few-shot (target query) / emphasized","Llama 3.1 8B","Partial match only","Exact match",152
+"Few-shot (target query) / emphasized","Llama 3.1 8B","Exact match","Exact match",390
+"Few-shot (target query) / constrained","Llama 3.1 8B","Miss","Miss",368
+"Few-shot (target query) / constrained","Llama 3.1 8B","Partial match only","Miss",37
+"Few-shot (target query) / constrained","Llama 3.1 8B","Exact match","Miss",17
+"Few-shot (target query) / constrained","Llama 3.1 8B","Miss","Partial match only",91
+"Few-shot (target query) / constrained","Llama 3.1 8B","Partial match only","Partial match only",534
+"Few-shot (target query) / constrained","Llama 3.1 8B","Exact match","Partial match only",28
+"Few-shot (target query) / constrained","Llama 3.1 8B","Miss","Exact match",152
+"Few-shot (target query) / constrained","Llama 3.1 8B","Partial match only","Exact match",409
+"Few-shot (target query) / constrained","Llama 3.1 8B","Exact match","Exact match",388
+"Few-shot (system instruction) / neutral","Llama 3.1 8B","Miss","Miss",591
+"Few-shot (system instruction) / neutral","Llama 3.1 8B","Partial match only","Miss",83
+"Few-shot (system instruction) / neutral","Llama 3.1 8B","Exact match","Miss",25
+"Few-shot (system instruction) / neutral","Llama 3.1 8B","Miss","Partial match only",18
+"Few-shot (system instruction) / neutral","Llama 3.1 8B","Partial match only","Partial match only",885
+"Few-shot (system instruction) / neutral","Llama 3.1 8B","Exact match","Partial match only",53
+"Few-shot (system instruction) / neutral","Llama 3.1 8B","Miss","Exact match",2
+"Few-shot (system instruction) / neutral","Llama 3.1 8B","Partial match only","Exact match",12
+"Few-shot (system instruction) / neutral","Llama 3.1 8B","Exact match","Exact match",355
+"Few-shot (system instruction) / emphasized","Llama 3.1 8B","Miss","Miss",588
+"Few-shot (system instruction) / emphasized","Llama 3.1 8B","Partial match only","Miss",84
+"Few-shot (system instruction) / emphasized","Llama 3.1 8B","Exact match","Miss",23
+"Few-shot (system instruction) / emphasized","Llama 3.1 8B","Miss","Partial match only",20
+"Few-shot (system instruction) / emphasized","Llama 3.1 8B","Partial match only","Partial match only",886
+"Few-shot (system instruction) / emphasized","Llama 3.1 8B","Exact match","Partial match only",59
+"Few-shot (system instruction) / emphasized","Llama 3.1 8B","Miss","Exact match",3
+"Few-shot (system instruction) / emphasized","Llama 3.1 8B","Partial match only","Exact match",10
+"Few-shot (system instruction) / emphasized","Llama 3.1 8B","Exact match","Exact match",351
+"Few-shot (system instruction) / constrained","Llama 3.1 8B","Miss","Miss",587
+"Few-shot (system instruction) / constrained","Llama 3.1 8B","Partial match only","Miss",72
+"Few-shot (system instruction) / constrained","Llama 3.1 8B","Exact match","Miss",16
+"Few-shot (system instruction) / constrained","Llama 3.1 8B","Miss","Partial match only",20
+"Few-shot (system instruction) / constrained","Llama 3.1 8B","Partial match only","Partial match only",892
+"Few-shot (system instruction) / constrained","Llama 3.1 8B","Exact match","Partial match only",51
+"Few-shot (system instruction) / constrained","Llama 3.1 8B","Miss","Exact match",4
+"Few-shot (system instruction) / constrained","Llama 3.1 8B","Partial match only","Exact match",16
+"Few-shot (system instruction) / constrained","Llama 3.1 8B","Exact match","Exact match",366
+"Zero-shot (candidate codes) / neutral","Llama 3.3 70B","Miss","Miss",269
+"Zero-shot (candidate codes) / neutral","Llama 3.3 70B","Partial match only","Miss",53
+"Zero-shot (candidate codes) / neutral","Llama 3.3 70B","Exact match","Miss",33
+"Zero-shot (candidate codes) / neutral","Llama 3.3 70B","Miss","Partial match only",32
+"Zero-shot (candidate codes) / neutral","Llama 3.3 70B","Partial match only","Partial match only",444
+"Zero-shot (candidate codes) / neutral","Llama 3.3 70B","Exact match","Partial match only",61
+"Zero-shot (candidate codes) / neutral","Llama 3.3 70B","Miss","Exact match",63
+"Zero-shot (candidate codes) / neutral","Llama 3.3 70B","Partial match only","Exact match",418
+"Zero-shot (candidate codes) / neutral","Llama 3.3 70B","Exact match","Exact match",651
+"Zero-shot (candidate codes) / emphasized","Llama 3.3 70B","Miss","Miss",274
+"Zero-shot (candidate codes) / emphasized","Llama 3.3 70B","Partial match only","Miss",49
+"Zero-shot (candidate codes) / emphasized","Llama 3.3 70B","Exact match","Miss",34
+"Zero-shot (candidate codes) / emphasized","Llama 3.3 70B","Miss","Partial match only",30
+"Zero-shot (candidate codes) / emphasized","Llama 3.3 70B","Partial match only","Partial match only",449
+"Zero-shot (candidate codes) / emphasized","Llama 3.3 70B","Exact match","Partial match only",61
+"Zero-shot (candidate codes) / emphasized","Llama 3.3 70B","Miss","Exact match",60
+"Zero-shot (candidate codes) / emphasized","Llama 3.3 70B","Partial match only","Exact match",417
+"Zero-shot (candidate codes) / emphasized","Llama 3.3 70B","Exact match","Exact match",650
+"Zero-shot (candidate codes) / constrained","Llama 3.3 70B","Miss","Miss",267
+"Zero-shot (candidate codes) / constrained","Llama 3.3 70B","Partial match only","Miss",77
+"Zero-shot (candidate codes) / constrained","Llama 3.3 70B","Exact match","Miss",49
+"Zero-shot (candidate codes) / constrained","Llama 3.3 70B","Miss","Partial match only",28
+"Zero-shot (candidate codes) / constrained","Llama 3.3 70B","Partial match only","Partial match only",367
+"Zero-shot (candidate codes) / constrained","Llama 3.3 70B","Exact match","Partial match only",75
+"Zero-shot (candidate codes) / constrained","Llama 3.3 70B","Miss","Exact match",69
+"Zero-shot (candidate codes) / constrained","Llama 3.3 70B","Partial match only","Exact match",471
+"Zero-shot (candidate codes) / constrained","Llama 3.3 70B","Exact match","Exact match",621
+"Few-shot (target query) / neutral","Llama 3.3 70B","Miss","Miss",303
+"Few-shot (target query) / neutral","Llama 3.3 70B","Partial match only","Miss",27
+"Few-shot (target query) / neutral","Llama 3.3 70B","Exact match","Miss",18
+"Few-shot (target query) / neutral","Llama 3.3 70B","Miss","Partial match only",23
+"Few-shot (target query) / neutral","Llama 3.3 70B","Partial match only","Partial match only",623
+"Few-shot (target query) / neutral","Llama 3.3 70B","Exact match","Partial match only",30
+"Few-shot (target query) / neutral","Llama 3.3 70B","Miss","Exact match",38
+"Few-shot (target query) / neutral","Llama 3.3 70B","Partial match only","Exact match",265
+"Few-shot (target query) / neutral","Llama 3.3 70B","Exact match","Exact match",697
+"Few-shot (target query) / emphasized","Llama 3.3 70B","Miss","Miss",320
+"Few-shot (target query) / emphasized","Llama 3.3 70B","Partial match only","Miss",23
+"Few-shot (target query) / emphasized","Llama 3.3 70B","Exact match","Miss",16
+"Few-shot (target query) / emphasized","Llama 3.3 70B","Miss","Partial match only",17
+"Few-shot (target query) / emphasized","Llama 3.3 70B","Partial match only","Partial match only",679
+"Few-shot (target query) / emphasized","Llama 3.3 70B","Exact match","Partial match only",26
+"Few-shot (target query) / emphasized","Llama 3.3 70B","Miss","Exact match",27
+"Few-shot (target query) / emphasized","Llama 3.3 70B","Partial match only","Exact match",213
+"Few-shot (target query) / emphasized","Llama 3.3 70B","Exact match","Exact match",703
+"Few-shot (target query) / constrained","Llama 3.3 70B","Miss","Miss",276
+"Few-shot (target query) / constrained","Llama 3.3 70B","Partial match only","Miss",72
+"Few-shot (target query) / constrained","Llama 3.3 70B","Exact match","Miss",42
+"Few-shot (target query) / constrained","Llama 3.3 70B","Miss","Partial match only",26
+"Few-shot (target query) / constrained","Llama 3.3 70B","Partial match only","Partial match only",401
+"Few-shot (target query) / constrained","Llama 3.3 70B","Exact match","Partial match only",76
+"Few-shot (target query) / constrained","Llama 3.3 70B","Miss","Exact match",62
+"Few-shot (target query) / constrained","Llama 3.3 70B","Partial match only","Exact match",442
+"Few-shot (target query) / constrained","Llama 3.3 70B","Exact match","Exact match",627
+"Few-shot (system instruction) / neutral","Llama 3.3 70B","Miss","Miss",350
+"Few-shot (system instruction) / neutral","Llama 3.3 70B","Partial match only","Miss",7
+"Few-shot (system instruction) / neutral","Llama 3.3 70B","Exact match","Miss",7
+"Few-shot (system instruction) / neutral","Llama 3.3 70B","Miss","Partial match only",8
+"Few-shot (system instruction) / neutral","Llama 3.3 70B","Partial match only","Partial match only",870
+"Few-shot (system instruction) / neutral","Llama 3.3 70B","Exact match","Partial match only",19
+"Few-shot (system instruction) / neutral","Llama 3.3 70B","Miss","Exact match",6
+"Few-shot (system instruction) / neutral","Llama 3.3 70B","Partial match only","Exact match",38
+"Few-shot (system instruction) / neutral","Llama 3.3 70B","Exact match","Exact match",719
+"Few-shot (system instruction) / emphasized","Llama 3.3 70B","Miss","Miss",356
+"Few-shot (system instruction) / emphasized","Llama 3.3 70B","Partial match only","Miss",9
+"Few-shot (system instruction) / emphasized","Llama 3.3 70B","Exact match","Miss",6
+"Few-shot (system instruction) / emphasized","Llama 3.3 70B","Miss","Partial match only",2
+"Few-shot (system instruction) / emphasized","Llama 3.3 70B","Partial match only","Partial match only",869
+"Few-shot (system instruction) / emphasized","Llama 3.3 70B","Exact match","Partial match only",25
+"Few-shot (system instruction) / emphasized","Llama 3.3 70B","Miss","Exact match",6
+"Few-shot (system instruction) / emphasized","Llama 3.3 70B","Partial match only","Exact match",37
+"Few-shot (system instruction) / emphasized","Llama 3.3 70B","Exact match","Exact match",714
+"Few-shot (system instruction) / constrained","Llama 3.3 70B","Miss","Miss",354
+"Few-shot (system instruction) / constrained","Llama 3.3 70B","Partial match only","Miss",16
+"Few-shot (system instruction) / constrained","Llama 3.3 70B","Exact match","Miss",9
+"Few-shot (system instruction) / constrained","Llama 3.3 70B","Miss","Partial match only",4
+"Few-shot (system instruction) / constrained","Llama 3.3 70B","Partial match only","Partial match only",848
+"Few-shot (system instruction) / constrained","Llama 3.3 70B","Exact match","Partial match only",32
+"Few-shot (system instruction) / constrained","Llama 3.3 70B","Miss","Exact match",6
+"Few-shot (system instruction) / constrained","Llama 3.3 70B","Partial match only","Exact match",51
+"Few-shot (system instruction) / constrained","Llama 3.3 70B","Exact match","Exact match",704
