@@ -208,6 +208,7 @@ __marimo__/
 
 # datasets
 data/fully_cleaned_gtds_just_2023_2024_AcronymsExtended.csv
+data/Metainventory_Version1.0.0.csv
 
 # classifier & similarity search & word2vec
 word2vec/outputs_w2v/*
@@ -238,4 +239,6 @@ results/ICDO*
 results/plots_top20*
 results/training_classifier/*
 results/tables/Qwen_results_icdo.csv
-
+results/results_with_CI/prompt_ablation/case_ids_ICD10.csv
+results/results_with_CI/prompt_ablation/duplicates_ICD10.csv
+results/results_with_CI/icdo/case_ids_ICDO.csv
