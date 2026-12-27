@@ -1,0 +1,21 @@
+"prompt_id","llm","prompt_variant","n_total","n_invalid","n_valid","invalid_pct","lower_pct","upper_pct"
+"10","Llama 3.1 8B","Basic few-shot RAG",2024,56,1968,2.77,2.10,3.58
+"9","Llama 3.1 8B","Zero-shot (candidate codes) / neutral",2024,2,2022,0.10,0.01,0.36
+"6","Llama 3.1 8B","Zero-shot (candidate codes) / emphasized",2024,11,2013,0.54,0.27,0.97
+"3","Llama 3.1 8B","Zero-shot (candidate codes) / constrained",2024,0,2024,0.00,0.00,0.18
+"7","Llama 3.1 8B","Few-shot (target query) / neutral",2024,34,1990,1.68,1.17,2.34
+"4","Llama 3.1 8B","Few-shot (target query) / emphasized",2024,30,1994,1.48,1.00,2.11
+"1","Llama 3.1 8B","Few-shot (target query) / constrained",2024,1,2023,0.05,0.00,0.27
+"8","Llama 3.1 8B","Few-shot (system instruction) / neutral",2024,95,1929,4.69,3.81,5.71
+"5","Llama 3.1 8B","Few-shot (system instruction) / emphasized",2024,86,1938,4.25,3.41,5.22
+"2","Llama 3.1 8B","Few-shot (system instruction) / constrained",2024,63,1961,3.11,2.40,3.97
+"10","Llama 3.3 70B","Basic few-shot RAG",2024,13,2011,0.64,0.34,1.10
+"9","Llama 3.3 70B","Zero-shot (candidate codes) / neutral",2024,3,2021,0.15,0.03,0.43
+"6","Llama 3.3 70B","Zero-shot (candidate codes) / emphasized",2024,2,2022,0.10,0.01,0.36
+"3","Llama 3.3 70B","Zero-shot (candidate codes) / constrained",2024,9,2015,0.44,0.20,0.84
+"7","Llama 3.3 70B","Few-shot (target query) / neutral",2024,2,2022,0.10,0.01,0.36
+"4","Llama 3.3 70B","Few-shot (target query) / emphasized",2024,7,2017,0.35,0.14,0.71
+"1","Llama 3.3 70B","Few-shot (target query) / constrained",2024,0,2024,0.00,0.00,0.18
+"8","Llama 3.3 70B","Few-shot (system instruction) / neutral",2024,11,2013,0.54,0.27,0.97
+"5","Llama 3.3 70B","Few-shot (system instruction) / emphasized",2024,15,2009,0.74,0.42,1.22
+"2","Llama 3.3 70B","Few-shot (system instruction) / constrained",2024,15,2009,0.74,0.42,1.22
